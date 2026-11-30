@@ -15,10 +15,18 @@ html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  background: var(--black);
   color: var(--white);
   font-family: var(--font-body);
   overflow-x: hidden;
+  background-color: var(--black);
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(226,28,43,0.16) 0%, transparent 32%),
+    radial-gradient(circle at 88% 28%, rgba(226,28,43,0.1) 0%, transparent 38%),
+    radial-gradient(circle at 50% 85%, rgba(226,28,43,0.12) 0%, transparent 42%),
+    radial-gradient(circle at 80% 90%, rgba(255,255,255,0.04) 0%, transparent 35%),
+    repeating-linear-gradient(135deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 4px),
+    linear-gradient(180deg, #0e0e0e 0%, #080808 45%, #0e0e0e 100%);
+  background-attachment: fixed;
 }
 
 .red { color: var(--red); }
@@ -263,7 +271,9 @@ main section {
 
 /* ---------- Countdown ---------- */
 .countdown {
-  background: var(--black-2);
+  background:
+    radial-gradient(ellipse at center, rgba(226,28,43,0.1) 0%, transparent 65%),
+    var(--black-2);
   border-top: 1px solid rgba(255,255,255,0.08);
   border-bottom: 1px solid rgba(255,255,255,0.08);
   text-align: center;
@@ -323,11 +333,60 @@ main section {
 /* ---------- Fight card / bracket ---------- */
 .bracket {
   display: flex;
+  align-items: center;
+  gap: 3.5rem;
+}
+
+.bracket-round {
+  flex: 1;
+  display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 2.5rem;
+  min-width: 0;
+}
+
+.bracket-round--final { flex: 1.3; justify-content: center; }
+
+.bracket-round--r1 .matchup { padding: 1.5rem 1.25rem; }
+.bracket-round--r1 .fighter { font-size: clamp(1.1rem, 2.6vw, 1.6rem); }
+
+/* Connector lines: each round-1 match grows a stub to the right,
+   and the round itself draws the vertical spine that merges them
+   into a single line feeding the final match. */
+.bracket-round--r1 { position: relative; }
+
+.bracket-round--r1 .matchup::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  width: 1.75rem;
+  height: 2px;
+  background: var(--red-dark);
+}
+
+.bracket-round--r1::after {
+  content: "";
+  position: absolute;
+  top: 25%;
+  bottom: 25%;
+  left: calc(100% + 1.75rem);
+  width: 2px;
+  background: var(--red-dark);
+}
+
+.bracket-round--final .matchup--final::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  width: 1.75rem;
+  height: 2px;
+  background: var(--red-dark);
 }
 
 .matchup {
+  position: relative;
   background: var(--black-2);
   border-left: 5px solid var(--red);
   padding: 1.5rem 2rem;
@@ -348,6 +407,16 @@ main section {
 @keyframes finalGlow {
   0%, 100% { box-shadow: 0 0 10px rgba(226,28,43,0.12); }
   50% { box-shadow: 0 0 35px rgba(226,28,43,0.4); }
+}
+
+.matchup__belt {
+  display: block;
+  margin-top: 1rem;
+  text-align: center;
+  font-family: var(--font-display);
+  letter-spacing: 0.1em;
+  color: var(--red);
+  text-shadow: 0 0 14px rgba(226,28,43,0.6);
 }
 
 .matchup__tag {
@@ -458,13 +527,6 @@ main section {
 .info__item a { color: var(--red); text-decoration: none; }
 .info__item a:hover { text-decoration: underline; }
 
-.info__note {
-  text-align: center;
-  color: var(--grey);
-  margin-top: 2rem;
-  font-style: italic;
-}
-
 /* ---------- Gallery ---------- */
 .gallery__grid {
   display: grid;
@@ -489,6 +551,38 @@ main section {
   font-family: var(--font-display);
   letter-spacing: 0.05em;
   color: var(--grey);
+}
+
+@media (max-width: 860px) {
+  .bracket {
+    flex-direction: column;
+    gap: 1.75rem;
+    align-items: stretch;
+  }
+
+  .bracket-round--r1 .matchup::after,
+  .bracket-round--r1::after,
+  .bracket-round--final .matchup--final::before {
+    display: none;
+  }
+
+  .bracket-round--r1 {
+    position: relative;
+    padding-bottom: 2.25rem;
+  }
+
+  .bracket-round--r1::before {
+    content: "↓ winners advance ↓";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-family: var(--font-display);
+    letter-spacing: 0.08em;
+    font-size: 0.8rem;
+    color: var(--grey);
+  }
 }
 
 @media (max-width: 600px) {
