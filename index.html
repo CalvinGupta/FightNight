@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fight Night — The Ultimate Showdown</title>
+<meta name="description" content="Friday, December 4, 2026 — Fight Night: The Ultimate Showdown. Three matches. One champion. Legendary status.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="grain"></div>
+<div class="vignette"></div>
+
+<header class="hero">
+  <img class="hero__bg" id="heroBg" src="assets/img/floodlights-poster.png" alt="Fight Night poster under stadium floodlights">
+  <div class="hero__overlay"></div>
+  <div class="hero__fog hero__fog--1"></div>
+  <div class="hero__fog hero__fog--2"></div>
+  <div class="hero__flash" id="heroFlash"></div>
+  <div class="hero__content">
+    <p class="hero__eyebrow reveal" data-reveal="fade">The Ultimate Showdown</p>
+    <h1 class="hero__title" id="heroTitle"><span class="white flicker">FIGHT</span><span class="red flicker" style="animation-delay:.35s">NIGHT</span></h1>
+    <p class="hero__tagline reveal" data-reveal="fade">Three Matches &nbsp;|&nbsp; One Champion &nbsp;|&nbsp; Legendary Status</p>
+    <div class="hero__meta reveal" data-reveal="fade">
+      <span>📅 Friday, December 4, 2026</span>
+      <span class="dot">•</span>
+      <span>🕠 5:30 PM – 6:30 PM ET</span>
+    </div>
+    <a href="#card" class="btn btn--pulse reveal" data-reveal="fade">See The Card</a>
+  </div>
+  <div class="hero__scroll">↓ scroll</div>
+</header>
+
+<main>
+
+  <section id="countdown" class="countdown">
+    <h2 class="section-title reveal" data-reveal="up">Lock In. The Clock Is Running.</h2>
+    <div class="countdown__grid reveal" data-reveal="up" id="countdownGrid">
+      <div class="countdown__box"><span id="cd-days">00</span><label>Days</label></div>
+      <div class="countdown__box"><span id="cd-hours">00</span><label>Hours</label></div>
+      <div class="countdown__box"><span id="cd-mins">00</span><label>Mins</label></div>
+      <div class="countdown__box"><span id="cd-secs">00</span><label>Secs</label></div>
+    </div>
+    <p id="countdown-over" class="countdown__over hidden">IT'S FIGHT NIGHT. GOOD LUCK OUT THERE.</p>
+  </section>
+
+  <section id="card" class="card-section">
+    <h2 class="section-title reveal" data-reveal="up"><span class="red">THE</span> CARD</h2>
+
+    <div class="bracket">
+      <div class="matchup reveal" data-reveal="up">
+        <span class="matchup__tag">Match 1</span>
+        <div class="matchup__fighters">
+          <span class="fighter fighter--left reveal" data-reveal="left">Calvin Gupta</span>
+          <span class="vs">VS</span>
+          <span class="fighter fighter--right reveal" data-reveal="right">Alex Ross</span>
+        </div>
+      </div>
+
+      <div class="matchup reveal" data-reveal="up">
+        <span class="matchup__tag">Match 2</span>
+        <div class="matchup__fighters">
+          <span class="fighter fighter--left reveal" data-reveal="left">Cameron Barr</span>
+          <span class="vs">VS</span>
+          <span class="fighter fighter--right reveal" data-reveal="right">Wyatt Ross</span>
+        </div>
+      </div>
+
+      <div class="matchup matchup--final reveal" data-reveal="up">
+        <span class="matchup__tag">Match 3 — Final</span>
+        <div class="matchup__fighters">
+          <span class="fighter fighter--left reveal" data-reveal="left">Winner, Match 1</span>
+          <span class="vs">VS</span>
+          <span class="fighter fighter--right reveal" data-reveal="right">Winner, Match 2</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="format" class="format">
+    <h2 class="section-title reveal" data-reveal="up">How It <span class="red">Works</span></h2>
+    <div class="format__grid">
+      <div class="format__item reveal" data-reveal="up">
+        <span class="format__num">01</span>
+        <h3>Single Elimination</h3>
+        <p>Two first-round matchups. Lose once and you're out — there are no second chances on Fight Night.</p>
+      </div>
+      <div class="format__item reveal" data-reveal="up" style="transition-delay:.12s">
+        <span class="format__num">02</span>
+        <h3>Winners Advance</h3>
+        <p>Whoever has their hand raised in Match 1 and Match 2 moves straight on to the final.</p>
+      </div>
+      <div class="format__item reveal" data-reveal="up" style="transition-delay:.24s">
+        <span class="format__num">03</span>
+        <h3>One Championship Bout</h3>
+        <p>Match 3 settles it. One fighter walks away with legendary status — everyone else gets a rematch clause.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="info" class="info">
+    <h2 class="section-title reveal" data-reveal="up">The <span class="red">Details</span></h2>
+    <div class="info__grid">
+      <div class="info__item reveal" data-reveal="up">
+        <h3>📅 Date</h3>
+        <p>Friday, December 4, 2026</p>
+      </div>
+      <div class="info__item reveal" data-reveal="up" style="transition-delay:.12s">
+        <h3>🕠 Time</h3>
+        <p>5:30 PM – 6:30 PM</p>
+      </div>
+      <div class="info__item reveal" data-reveal="up" style="transition-delay:.24s">
+        <h3>📍 Location</h3>
+        <p><a href="https://www.google.com/maps?q=38.93949,-77.07162" target="_blank" rel="noopener">38.93949° N, 77.07162° W</a></p>
+      </div>
+    </div>
+    <p class="info__note">Reply for more details.</p>
+  </section>
+
+  <section id="gallery" class="gallery">
+    <h2 class="section-title reveal" data-reveal="up">Promo <span class="red">Gallery</span></h2>
+    <div class="gallery__grid">
+      <img class="reveal" data-reveal="up" src="assets/img/showdown-poster.png" alt="Fight Night: The Ultimate Showdown poster" loading="lazy">
+      <img class="reveal" data-reveal="up" style="transition-delay:.1s" src="assets/img/tournament-poster.png" alt="Gritty Fight Night tournament poster" loading="lazy">
+      <img class="reveal" data-reveal="up" style="transition-delay:.2s" src="assets/img/moonlit-poster.png" alt="Moonlit Fight Night poster" loading="lazy">
+      <img class="reveal" data-reveal="up" style="transition-delay:.3s" src="assets/img/vintage-poster.png" alt="Vintage Fight Night match card poster" loading="lazy">
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p>FIGHT <span class="red">NIGHT</span> · December 4, 2026</p>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>
